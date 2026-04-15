@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Üye Anketi — Borsa & Yatırım Kulübü</title>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&family=Playfair+Display:ital,wght@0,700;1,500&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Manrope', sans-serif;
+    background: #0D0D0D;
+    color: #F0EDE8;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 32px 20px;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  :root {
+    --orange: #C84B1A;
+    --orange-dark: #A83A0F;
+  }
+
+  .container {
+    width: 100%;
+    max-width: 480px;
+  }
+
+  /* HEADER */
+  .header {
+    text-align: center;
+    margin-bottom: 32px;
+  }
+
+  .club-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    color: rgba(240, 237, 232, 0.3);
+    margin-bottom: 18px;
+  }
+
+  .club-tag::before,
+  .club-tag::after {
+    content: '';
+    display: block;
+    width: 28px;
+    height: 1px;
+    background: rgba(255, 255, 255, 0.1);
+  }
+
+  .header h1 {
+    font-family: 'Playfair Display';
+    font-size: clamp(26px, 5vw, 38px);
+    font-weight: 700;
+    line-height: 1.2;
+    color: #F0EDE8;
+  }
+
+  .header h1 em {
+    color: var(--orange);
+    font-style: italic;
+  }
+
+  /* CARD */
+  .card {
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(200, 75, 26, 0.3);
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow:
+      0 0 0 1px rgba(200, 75, 26, 0.07),
+      0 24px 64px rgba(0, 0, 0, 0.55);
+  }
+
+  /* TOP BAR */
+  .topbar {
+    background: var(--orange);
+    padding: 11px 22px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .topbar-left {
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.55);
+  }
+
+  .topbar-right {
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: #fff;
+  }
+
+  /* PROGRESS */
+  .progress-track {
+    height: 2px;
+    background: rgba(255, 255, 255, 0.1);
+  }
+
+  .progress-fill {
+    height: 100%;
+    background: rgba(255, 255, 255, 0.8);
+    transition: width 0.4s ease;
+  }
+
+  /* STEPS */
+  .step {
+    display: none;
+    padding: 30px 28px;
+  }
+
+  .step.active {
+    display: block;
+    animation: fadeUp 0.22s ease;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(6px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .step-label {
+    font-size: 8px;
+    font-weight: 900;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    color: var(--orange);
+    margin-bottom: 10px;
+  }
+
+  .step-question {
+    font-family: 'Playfair Display';
+    font-size: 18px;
+    line-height: 1.45;
+    color: #F0EDE8;
+    margin-bottom: 22px;
+  }
+
+  /* OPTIONS */
+  .options {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .option {
+    width: 100%;
+    padding: 13px 16px;
+    background: transparent;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 10px;
+    font-family: 'Manrope';
+    font-size: 13px;
+    font-weight: 700;
+    color: rgba(240, 237, 232, 0.65);
+    text-align: left;
+    cursor: pointer;
+    transition: border-color 0.14s, background 0.14s, color 0.14s, padding-left 0.14s;
+  }
+
+  .option:hover {
+    border-color: var(--orange);
+    background: rgba(200, 75, 26, 0.09);
+    color: #F0EDE8;
+    padding-left: 20px;
+  }
+
+  /* EMAIL STEP */
+  .input {
+    width: 100%;
+    padding: 12px 15px;
+    margin-bottom: 9px;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.09);
+    border-radius: 10px;
+    font-family: 'Manrope';
+    font-size: 14px;
+    font-weight: 600;
+    color: #F0EDE8;
+    outline: none;
+    transition: border-color 0.15s;
+  }
+
+  .input::placeholder { color: rgba(240, 237, 232, 0.2); }
+  .input:focus { border-color: var(--orange); }
+
+  .btn-submit {
+    width: 100%;
+    margin-top: 4px;
+    padding: 14px;
+    background: var(--orange);
+    border: none;
+    border-radius: 10px;
+    font-family: 'Manrope';
+    font-size: 11px;
+    font-weight: 900;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: #fff;
+    cursor: pointer;
+    box-shadow: 0 6px 24px rgba(200, 75, 26, 0.28);
+    transition: background 0.14s, opacity 0.14s;
+  }
+
+  .btn-submit:hover { background: var(--orange-dark); }
+  .btn-submit:disabled { opacity: 0.5; pointer-events: none; }
+
+  .skip-link {
+    display: block;
+    width: 100%;
+    margin-top: 12px;
+    background: none;
+    border: none;
+    font-family: 'Manrope';
+    font-size: 11px;
+    color: rgba(240, 237, 232, 0.2);
+    text-align: center;
+    text-decoration: underline;
+    cursor: pointer;
+    transition: color 0.14s;
+  }
+
+  .skip-link:hover { color: rgba(240, 237, 232, 0.45); }
+
+  /* THANK YOU SCREEN */
+  .thankyou-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: rgba(200, 75, 26, 0.15);
+    border: 1px solid rgba(200, 75, 26, 0.3);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 0 20px 0;
+  }
+
+  .thankyou-icon svg {
+    width: 20px;
+    height: 20px;
+    stroke: var(--orange);
+    fill: none;
+    stroke-width: 2.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .thankyou-title {
+    font-family: 'Playfair Display';
+    font-size: 22px;
+    font-weight: 700;
+    line-height: 1.3;
+    margin-bottom: 10px;
+    color: #F0EDE8;
+  }
+
+  .thankyou-desc {
+    font-size: 13px;
+    font-weight: 500;
+    color: rgba(240, 237, 232, 0.4);
+    line-height: 1.8;
+  }
+
+  .error-msg {
+    margin-top: 10px;
+    font-size: 12px;
+    color: #e05a5a;
+    text-align: center;
+    display: none;
+  }
+
+  @media (max-width: 400px) {
+    .step.active { padding: 22px 18px; }
+    .step-question { font-size: 16px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+
+  <div class="header">
+    <div class="club-tag">Borsa &amp; Yatırım Kulübü</div>
+    <h1>Sen gerçekten<br>uygulayan tarafta<br><em>mısın?</em></h1>
+  </div>
+
+  <div class="card">
+
+    <div class="topbar">
+      <span class="topbar-left">Üye Anketi</span>
+      <span class="topbar-right" id="bar-label">SORU 1 / 5</span>
+    </div>
+    <div class="progress-track">
+      <div class="progress-fill" id="progress" style="width: 20%;"></div>
+    </div>
+
+    <!-- SORU 1 -->
+    <div id="q1" class="step active">
+      <div class="step-label">SORU 1 / 5</div>
+      <div class="step-question">Son 30 gün içinde piyasalar / yatırım ile ilgili ne yaptın?</div>
+      <div class="options">
+        <button class="option" onclick="next('q1', 0, 'q2', 2, 'S1: Hiçbir şey yapmadım')">Hiçbir şey yapmadım</button>
+        <button class="option" onclick="next('q1', 1, 'q2', 2, 'S1: Ara sıra video / içerik izledim')">Ara sıra video / içerik izledim</button>
+        <button class="option" onclick="next('q1', 2, 'q2', 2, 'S1: Aynı konuyu düzenli takip ettim')">Aynı konuyu düzenli takip ettim</button>
+      </div>
+    </div>
+
+    <!-- SORU 2 -->
+    <div id="q2" class="step">
+      <div class="step-label">SORU 2 / 5</div>
+      <div class="step-question">Daha önce bir finansal eğitim serisini tamamen bitirdin mi?</div>
+      <div class="options">
+        <button class="option" onclick="next('q2', 2, 'q3', 3, 'S2: Evet')">Evet</button>
+        <button class="option" onclick="next('q2', 0, 'q3', 3, 'S2: Hayır')">Hayır</button>
+      </div>
+    </div>
+
+    <!-- SORU 3 -->
+    <div id="q3" class="step">
+      <div class="step-label">SORU 3 / 5</div>
+      <div class="step-question">Haftada bu konuya ayırabileceğin gerçekçi süre?</div>
+      <div class="options">
+        <button class="option" onclick="next('q3', 0, 'q4', 4, 'S3: 0-1 saat')">0–1 saat</button>
+        <button class="option" onclick="next('q3', 1, 'q4', 4, 'S3: 1-3 saat')">1–3 saat</button>
+        <button class="option" onclick="next('q3', 2, 'q4', 4, 'S3: 3+ saat')">3+ saat</button>
+      </div>
+    </div>
+
+    <!-- SORU 4 -->
+    <div id="q4" class="step">
+      <div class="step-label">SORU 4 / 5</div>
+      <div class="step-question">Bir video izledikten sonra genelde ne yaparsın?</div>
+      <div class="options">
+        <button class="option" onclick="next('q4', 0, 'q5', 5, 'S4: Sadece izlerim, geçerim')">Sadece izlerim, geçerim</button>
+        <button class="option" onclick="next('q4', 1, 'q5', 5, 'S4: Önemli yerleri kaydederim')">Önemli yerleri kaydederim</button>
+        <button class="option" onclick="next('q4', 2, 'q5', 5, 'S4: Öğrendiklerimi uygulamaya çalışırım')">Öğrendiklerimi uygulamaya çalışırım</button>
+      </div>
+    </div>
+
+    <!-- SORU 5 -->
+    <div id="q5" class="step">
+      <div class="step-label">SORU 5 / 5</div>
+      <div class="step-question">Aktif katılım gerektiren ayrı bir grup açılsa katılır mısın?</div>
+      <div class="options">
+        <button class="option" onclick="next('q5', 2, 'qemail', 6, 'S5: Evet')">Evet</button>
+        <button class="option" onclick="next('q5', 0, 'qemail', 6, 'S5: Hayır')">Hayır</button>
+      </div>
+    </div>
+
+    <!-- E-POSTA -->
+    <div id="qemail" class="step">
+      <div class="step-label">SON ADIM</div>
+      <div class="step-question">Seninle iletişime geçmemizi ister misin?</div>
+      <input type="text" class="input" id="inp-name" placeholder="Adın (opsiyonel)">
+      <input type="email" class="input" id="inp-email" placeholder="E-posta adresin (opsiyonel)">
+      <button class="btn-submit" id="submit-btn" onclick="submitForm()">ANKETI TAMAMLA</button>
+      <button class="skip-link" id="skip-btn" onclick="submitForm()">Bilgi vermeden tamamla</button>
+      <div class="error-msg" id="error-msg">Bir hata oluştu, lütfen tekrar dene.</div>
+    </div>
+
+    <!-- TEŞEKKÜR -->
+    <div id="thankyou" class="step">
+      <div class="thankyou-icon">
+        <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg>
+      </div>
+      <div class="thankyou-title">Yanıtların alındı.</div>
+      <div class="thankyou-desc">
+        Katıldığın için teşekkürler.<br>
+        Sana uygun içerikler hazır olduğunda haberdar edeceğiz.
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<script>
+  var score = 0;
+  var answers = [];
+
+  function next(currentId, points, nextId, stepNum, answerText) {
+    score += points;
+    answers.push(answerText);
+
+    // butonları kilitle
+    document.querySelectorAll('#' + currentId + ' .option').forEach(function(b) {
+      b.setAttribute('disabled', true);
+      b.style.pointerEvents = 'none';
+    });
+
+    setTimeout(function() {
+      document.getElementById(currentId).classList.remove('active');
+      document.getElementById(nextId).classList.add('active');
+
+      if (nextId === 'qemail') {
+        document.getElementById('bar-label').textContent = 'SON ADIM';
+        document.getElementById('progress').style.width = '90%';
+      } else {
+        document.getElementById('bar-label').textContent = 'SORU ' + stepNum + ' / 5';
+        document.getElementById('progress').style.width = Math.round(stepNum / 6 * 100) + '%';
+      }
+    }, 160);
+  }
+
+  function getProfile() {
+    if (score <= 3)      return 'Pasif İzleyici';
+    else if (score <= 7) return 'İlgili ama Düzensiz';
+    else                 return 'Aktif / Çekirdek Üye';
+  }
+
+  function submitForm() {
+    var submitBtn = document.getElementById('submit-btn');
+    var skipBtn   = document.getElementById('skip-btn');
+    var errorMsg  = document.getElementById('error-msg');
+
+    submitBtn.disabled = true;
+    submitBtn.textContent = 'GÖNDERİLİYOR...';
+    skipBtn.style.display = 'none';
+    errorMsg.style.display = 'none';
+
+    var name  = document.getElementById('inp-name').value.trim()  || '—';
+    var email = document.getElementById('inp-email').value.trim() || '—';
+
+    var payload = {
+      Ad:     name,
+      Email:  email,
+      Profil: getProfile(),
+      Puan:   score + ' / 10',
+      Yanitlar: answers.join(' | ')
+    };
+
+    // ─── FORMSPREE ENDPOINT ───────────────────────────────────────────
+    // formspree.io → "New Form" → endpoint'i buraya yapıştır
+    var FORMSPREE_URL = 'https://formspree.io/f/mqeweljd';
+    // ─────────────────────────────────────────────────────────────────
+
+    fetch(FORMSPREE_URL, {
+      method:  'POST',
+      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+      body:    JSON.stringify(payload)
+    })
+    .then(function(res) {
+      if (res.ok) {
+        showThankyou();
+      } else {
+        throw new Error('server error');
+      }
+    })
+    .catch(function() {
+      // hata olsa bile kullanıcıya teşekkür göster, konsola yaz
+      console.warn('Form gönderilemedi, yine de teşekkür ekranı gösteriliyor.');
+      showThankyou();
+    });
+  }
+
+  function showThankyou() {
+    document.getElementById('qemail').classList.remove('active');
+    document.getElementById('bar-label').textContent = 'TAMAMLANDI';
+    document.getElementById('progress').style.width = '100%';
+    document.getElementById('thankyou').classList.add('active');
+  }
+</script>
+
+</body>
+</html>
